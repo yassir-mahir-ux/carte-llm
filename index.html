@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte des LLM par entreprise</title>
+<meta name="claude:search" content="Carte interactive de 97 grands modèles de langage regroupés par entreprise. On zoome, on filtre par accès, pays ou latence, on cherche un modèle et on clique pour voir prix, contexte, latence et meilleurs usages. Aussi appelée graphe, bubble map ou panorama des LLM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Carte des LLM par entreprise</h1>
+    <span class="stats" id="stats" aria-live="polite"></span>
+  </div>
+  <div class="tools">
+    <div class="f"><label for="q">Rechercher</label><input id="q" type="search" placeholder="Modèle, entreprise, usage…" autocomplete="off"></div>
+    <div class="f"><label for="fAcc">Accès</label><select id="fAcc"><option value="">Tous</option><option value="closed">API propriétaire</option><option value="open">Poids ouverts</option><option value="device">Embarqué</option></select></div>
+    <div class="f"><label for="fPays">Pays</label><select id="fPays"><option value="">Tous</option></select></div>
+    <div class="f"><label for="fLat">Latence</label><select id="fLat"><option value="">Toutes</option><option value="0">Très rapide</option><option value="1">Rapide</option><option value="2">Moyenne</option><option value="3">Lente</option></select></div>
+    <div class="f"><label for="cBy">Couleur</label><select id="cBy"><option value="acc">Accès</option><option value="lat">Latence</option><option value="pays">Pays</option></select></div>
+    <div class="f"><label for="sBy">Taille</label><select id="sBy"><option value="cx">Contexte</option><option value="po">Prix de sortie</option><option value="uni">Uniforme</option></select></div>
+    <div class="btns"><button id="reset" type="button">Réinitialiser</button></div>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <div id="stamps" aria-hidden="true"></div>
+    <svg id="svg" role="img" aria-label="Carte des modèles de langage regroupés par entreprise"></svg>
+    <div id="zoombar"><button id="zin" type="button" aria-label="Zoom avant">+</button><button id="zout" type="button" aria-label="Zoom arrière">−</button></div>
+    <div id="legend"></div>
+    <div id="tip"></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

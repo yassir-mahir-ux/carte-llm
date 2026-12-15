@@ -1,0 +1,30 @@
+name: Mise à jour hebdomadaire des données
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # chaque lundi à 06:00 UTC
+  workflow_dispatch:       # lancement manuel possible
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Synchroniser les prix (si des correspondances existent)
+        run: python scripts/sync_prices.py
+      - name: Valider le JSON
+        run: python scripts/validate.py
+      - name: Proposer les changements dans une pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: maj-donnees-hebdo
+          commit-message: "Mise à jour hebdomadaire des prix et contextes"
+          title: "Mise à jour hebdomadaire des données"
+          body: "Prix et contextes synchronisés depuis OpenRouter. À relire avant de fusionner : catégorie, latence et statut restent à vérifier à la main."
